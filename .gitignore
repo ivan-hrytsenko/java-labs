@@ -1,4 +1,4 @@
 bin/
 *.class
-.vscode/*
-!lab1/.vscode/settings.json
+**/.vscode/*
+!**/.vscode/settings.json
