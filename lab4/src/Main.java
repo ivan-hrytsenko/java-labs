@@ -27,5 +27,17 @@ public class Main {
         set.add(200);
         set.add(100);
         System.out.println("Set size (should be 2): " + set.size());
+
+        System.out.println("\n--- Testing MyCache with Generics ---");
+        MyCache<String, Integer> cache = new MyCache<>(3, 2000);
+        
+        cache.put("A", 1);
+        cache.put("B", 2);
+        cache.put("C", 3);
+        cache.put("D", 4);
+        
+        System.out.println("Cache size (max 3): " + cache.size());
+        System.out.println("Get 'A' (evicted): " + cache.get("A"));
+        System.out.println("Get 'B' (Integer): " + cache.get("B"));
     }
 }
