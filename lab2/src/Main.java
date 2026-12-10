@@ -18,7 +18,7 @@ public class Main {
         }
         System.out.println();
 
-        
+
         System.out.println("--- Testing MyLinkedHashSet ---");
         MyLinkedHashSet set = new MyLinkedHashSet();
         set.add("One");
@@ -33,6 +33,35 @@ public class Main {
         for (Object o : setArray) {
             System.out.print(o + " ");
         }
-        System.out.println();        
+        System.out.println();
+        
+        
+        System.out.println("--- Testing MyCache ---");
+        MyCache cache = new MyCache(3, 2000);
+        
+        cache.put("A", "Apple");
+        cache.put("B", "Banana");
+        cache.put("C", "Cherry");
+        System.out.println("Cache size after 3 adds: " + cache.size());
+
+        cache.put("D", "Date");
+        System.out.println("Cache size after 4th add (should evict 'A'): " + cache.size());
+        System.out.println("Get 'A' (should be null): " + cache.get("A"));
+
+        try {
+            cache.put(null, "Test");
+        } catch (NullPointerException e) {
+            System.out.println("Caught NPE for null key");
+        }
+
+        System.out.println("Get 'B' (before expiry): " + cache.get("B"));
+        
+        try {
+            Thread.sleep(2100);
+        } catch (InterruptedException e) {
+            e.printStackTrace();
+        }
+        
+        System.out.println("Get 'B' (after expiry, should be null): " + cache.get("B"));
     }
 }
