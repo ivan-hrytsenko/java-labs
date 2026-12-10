@@ -1,11 +1,11 @@
-public interface MyList {
-    void add(Object e);
-    void add(int index, Object element);
-    void addAll(Object[] c);
-    void addAll(int index, Object[] c);
-    Object get(int index);
-    Object remove(int index);
-    void set(int index, Object element);
+public interface MyList<E> {
+    void add(E e);
+    void add(int index, E element);
+    void addAll(MyList<? extends E> c);
+    void addAll(int index, MyList<? extends E> c);
+    E get(int index);
+    E remove(int index);
+    void set(int index, E element);
     int indexOf(Object o);
     int size();
     Object[] toArray();

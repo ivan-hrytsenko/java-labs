@@ -1,17 +1,19 @@
 import java.util.RandomAccess;
 
-public class MyArrayList implements MyList, RandomAccess {
+public class MyArrayList<E> implements MyList<E>, RandomAccess {
     private Object[] elements;
     private int size;
 
+    @SuppressWarnings("unchecked")    
     public MyArrayList() {
-        this.elements = new Object[10];
+        this.elements = (E[]) new Object[10];
         this.size = 0;
     }
 
     private void ensureCapacity() {
         if (size == elements.length) {
-            Object[] newElements = new Object[elements.length * 2];
+            @SuppressWarnings("unchecked")
+            E[] newElements = (E[]) new Object[elements.length * 2];
             System.arraycopy(elements, 0, newElements, 0, size);
             elements = newElements;
         }
@@ -30,13 +32,13 @@ public class MyArrayList implements MyList, RandomAccess {
     }
 
     @Override
-    public void add(Object e) {
+    public void add(E e) {
         ensureCapacity();
         elements[size++] = e;
     }
 
     @Override
-    public void add(int index, Object element) {
+    public void add(int index, E element) {
         checkIndexForAdd(index);
         ensureCapacity();
         System.arraycopy(elements, index, elements, index + 1, size - index);
@@ -45,37 +47,39 @@ public class MyArrayList implements MyList, RandomAccess {
     }
 
     @Override
-    public void addAll(Object[] c) {
-        for (Object o : c) {
-            add(o);
+    public void addAll(MyList<? extends E> c) {
+        for (int i = 0; i < c.size(); i++) {
+            add(c.get(i));
         }
     }
 
     @Override
-    public void addAll(int index, Object[] c) {
+    public void addAll(int index, MyList<? extends E> c) {
         checkIndexForAdd(index);
-        for (int i = 0; i < c.length; i++) {
-            add(index + i, c[i]);
+        for (int i = 0; i < c.size(); i++) {
+            add(index + i, c.get(i));
         }
     }
 
     @Override
-    public Object get(int index) {
+    @SuppressWarnings("unchecked")
+    public E get(int index) {
         checkIndex(index);
-        return elements[index];
+        return (E) elements[index];
     }
 
     @Override
-    public Object remove(int index) {
+    @SuppressWarnings("unchecked")
+    public E remove(int index) {
         checkIndex(index);
-        Object removedElement = elements[index];
+        E removedElement = (E) elements[index];
         System.arraycopy(elements, index + 1, elements, index, size - index - 1);
         elements[--size] = null;
         return removedElement;
     }
 
     @Override
-    public void set(int index, Object element) {
+    public void set(int index, E element) {
         checkIndex(index);
         elements[index] = element;
     }
