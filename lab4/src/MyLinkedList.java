@@ -1,10 +1,10 @@
-public class MyLinkedList implements MyList {
+public class MyLinkedList<E> implements MyList<E> {
     private class Node {
-        Object item;
+        E item;
         Node next;
         Node prev;
 
-        Node(Node prev, Object element, Node next) {
+        Node(Node prev, E element, Node next) {
             this.item = element;
             this.next = next;
             this.prev = prev;
@@ -46,7 +46,7 @@ public class MyLinkedList implements MyList {
     }
 
     @Override
-    public void add(Object e) {
+    public void add(E e) {
         Node l = last;
         Node newNode = new Node(l, e, null);
         last = newNode;
@@ -59,7 +59,7 @@ public class MyLinkedList implements MyList {
     }
 
     @Override
-    public void add(int index, Object element) {
+    public void add(int index, E element) {
         checkIndexForAdd(index);
         if (index == size) {
             add(element);
@@ -78,31 +78,31 @@ public class MyLinkedList implements MyList {
     }
 
     @Override
-    public void addAll(Object[] c) {
-        for (Object o : c) {
-            add(o);
+    public void addAll(MyList<? extends E> c) {
+        for (int i = 0; i < c.size(); i++) {
+            add(c.get(i));
         }
     }
 
     @Override
-    public void addAll(int index, Object[] c) {
+    public void addAll(int index, MyList<? extends E> c) {
         checkIndexForAdd(index);
-        for (int i = 0; i < c.length; i++) {
-            add(index + i, c[i]);
+        for (int i = 0; i < c.size(); i++) {
+            add(index + i, c.get(i));
         }
     }
 
     @Override
-    public Object get(int index) {
+    public E get(int index) {
         checkIndex(index);
         return node(index).item;
     }
 
     @Override
-    public Object remove(int index) {
+    public E remove(int index) {
         checkIndex(index);
         Node target = node(index);
-        Object element = target.item;
+        E element = target.item;
         Node next = target.next;
         Node prev = target.prev;
 
@@ -126,7 +126,7 @@ public class MyLinkedList implements MyList {
     }
 
     @Override
-    public void set(int index, Object element) {
+    public void set(int index, E element) {
         checkIndex(index);
         Node x = node(index);
         x.item = element;

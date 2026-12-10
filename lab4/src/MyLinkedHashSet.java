@@ -1,11 +1,11 @@
-public class MyLinkedHashSet {
-    private MyLinkedList list;
+public class MyLinkedHashSet<E> {
+    private MyLinkedList<E> list;
 
     public MyLinkedHashSet() {
-        this.list = new MyLinkedList();
+        this.list = new MyLinkedList<>();
     }
 
-    public boolean add(Object e) {
+    public boolean add(E e) {
         if (list.indexOf(e) == -1) {
             list.add(e);
             return true;
