@@ -7,5 +7,8 @@ public class Main {
         char key = 'K';
         Task3.encrypt("lab5/sample.txt", "lab5/encrypted.txt", key);
         Task3.decrypt("lab5/encrypted.txt", "lab5/decrypted.txt", key);
+
+        System.out.println("\n--- Task 4: URL Tags Frequency ---");
+        Task4.execute("https://example.com");
     }
 }
