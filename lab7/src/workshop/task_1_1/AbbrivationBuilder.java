@@ -11,8 +11,11 @@ public class AbbrivationBuilder {
 
 
     public static String build(List<String> list) {
-        // implement function body in order all tests to complete successfully
-        return null;
+        return list.stream()
+                .filter(Objects::nonNull)
+                .filter(s -> !s.isEmpty())
+                .map(s -> s.substring(0, 1))
+                .collect(Collectors.joining());
     }
 
 }
