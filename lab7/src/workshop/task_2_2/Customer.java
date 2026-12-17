@@ -2,7 +2,6 @@ package workshop.task_2_2;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.function.Function;
 
 /**
  * Created by olenasyrota on 6/28/16.

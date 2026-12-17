@@ -20,6 +20,10 @@ public class Developer {
         this.languages.add(language);
     }
 
+    public String getName() {
+        return name;
+    }
+
     public Set<String> getLanguages() {
         return languages;
     }
