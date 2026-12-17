@@ -31,17 +31,16 @@ public class Company {
     }
 
     public List<Order> getOrders() {
-        assert (false);// Refactor this code to use lambdas
-
-        List<Order> orders = new ArrayList<Order>();
-        for (Customer customer : this.customers) {
-            orders.addAll(customer.getOrders());
-        }
-        return orders;
+        return this.customers.stream()
+                .flatMap(customer -> customer.getOrders().stream())
+                .collect(Collectors.toList());
     }
 
-    public Customer getMostRecentCustomer() {
-        return this.customers.get(customers.size()-1);
+    public Customer getCustomerNamed(String name) {
+        return this.customers.stream()
+                .filter(customer -> customer.getName().equals(name))
+                .findFirst()
+                .orElse(null);
     }
 
     public void addSupplier(Supplier supplier) {
@@ -58,7 +57,4 @@ public class Company {
         return this.suppliers;
     }
 
-    public Customer getCustomerNamed(String name) {
-        throw new UnsupportedOperationException();
-    }
 }

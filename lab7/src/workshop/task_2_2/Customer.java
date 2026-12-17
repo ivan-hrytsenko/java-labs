@@ -36,10 +36,15 @@ public class Customer {
     }
 
     public double getTotalOrderValue() {
-        throw new UnsupportedOperationException();
+        return this.orders.stream()
+                .mapToDouble(Order::getValue)
+                .sum();
     }
 
     public double getMostExpensiveItemValue() {
-        throw new UnsupportedOperationException();
+        return this.orders.stream()
+                .mapToDouble(Order::getMostExpensiveItemValue)
+                .max()
+                .orElse(0.0);
     }
 }

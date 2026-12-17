@@ -46,12 +46,15 @@ public class Order {
     }
 
     public double getValue() {
-        // get total of all lineItems
-        throw new UnsupportedOperationException();
+        return this.lineItems.stream()
+                .mapToDouble(LineItem::getValue)
+                .sum();
     }
 
     public double getMostExpensiveItemValue() {
-        // get value of the most expensive item
-        throw new UnsupportedOperationException();
+        return this.lineItems.stream()
+                .mapToDouble(LineItem::getValue)
+                .max()
+                .orElse(0.0);
     }
 }
