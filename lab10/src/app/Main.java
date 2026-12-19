@@ -3,10 +3,11 @@ package app;
 import java.util.Locale;
 import java.util.ResourceBundle;
 import java.util.Scanner;
-import java.util.logging.Logger;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 
 public class Main {
-    private static final Logger LOGGER = AppLogger.create();
+    private static final Logger LOGGER = LogManager.getLogger(Main.class);
     private static final char KEY = 'K';
     private static final String SAMPLE = "sample.txt";
     private static final String ENCRYPTED = "encrypted.txt";
@@ -21,14 +22,14 @@ public class Main {
             while (running) {
                 printMenu();
                 String choice = scanner.nextLine().trim();
-                LOGGER.fine("Menu choice: " + choice);
+                LOGGER.debug("Menu choice: " + choice);
                 switch (choice) {
                     case "1" -> printResult(Task3.encrypt(SAMPLE, ENCRYPTED, KEY), "result.encrypted");
                     case "2" -> printResult(Task3.decrypt(ENCRYPTED, DECRYPTED, KEY), "result.decrypted");
                     case "3" -> chooseLanguage(scanner);
                     case "0" -> running = false;
                     default -> {
-                        LOGGER.warning("Unknown menu item: " + choice);
+                        LOGGER.warn("Unknown menu item: " + choice);
                         System.out.println(bundle.getString("result.unknown"));
                     }
                 }
@@ -63,7 +64,7 @@ public class Main {
             case "2" -> bundle = loadBundle("uk");
             case "3" -> bundle = loadBundle("de");
             default -> {
-                LOGGER.warning("Unknown language item: " + choice);
+                LOGGER.warn("Unknown language item: " + choice);
                 System.out.println(bundle.getString("result.unknown"));
                 return;
             }
