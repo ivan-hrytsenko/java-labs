@@ -2,3 +2,7 @@ bin/
 *.class
 **/.vscode/*
 !**/.vscode/settings.json
+encrypted.txt
+decrypted.txt
+app.log
+*.lck
