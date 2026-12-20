@@ -6,3 +6,5 @@ encrypted.txt
 decrypted.txt
 app.log
 *.lck
+lab11db.mv.db
+lab11db.trace.db
